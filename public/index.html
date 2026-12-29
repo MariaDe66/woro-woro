@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Woro-Woro - Informasi dan Pelayanan RT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/jpeg" href="./assets/logo.jpg">
+  </head>
+  <body>
+    <main class="login-screen" id="loginScreen">
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="login-brand">
+          <img src="./assets/logo.jpg" alt="Logo Woro-Woro" class="logo-img">
+          <div><strong>Woro-Woro</strong><small>Informasi Lancar, Warga Terhubung</small></div>
+        </div>
+        <p class="eyebrow">Portal layanan RT</p>
+        <h1 id="loginTitle">Masuk ke Woro-Woro</h1>
+        <p class="login-description">Pilih akses sesuai peran Anda. Akun warga mewakili satu keluarga/KK.</p>
+        <div class="role-options" aria-label="Pilih peran">
+          <button type="button" class="role-option active" data-login-role="warga">
+            <strong>Warga</strong><span>Akun keluarga / KK</span>
+          </button>
+          <button type="button" class="role-option" data-login-role="admin">
+            <strong>Pak RT / Pengurus</strong><span>Kelola layanan RT</span>
+          </button>
+        </div>
+        <form id="loginForm">
+          <label for="loginIdentity">Username atau email</label>
+          <input id="loginIdentity" name="identity" autocomplete="username" placeholder="Masukkan username atau email" required />
+          <label for="loginPassword">Kata sandi</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required />
+          <button class="primary-button login-submit" type="submit">Masuk</button>
+        </form>
+        <p class="demo-note">Akun warga yang didaftarkan Admin RT harus disetujui sebelum dapat digunakan.</p>
+        <div class="demo-note" id="demoAccounts" hidden>
+          <p><strong>Akun uji coba warga =</strong> <span id="demoResidentCredentials"></span></p>
+          <p><strong>Akun uji coba RT/pengurus =</strong> <span id="demoAdminCredentials"></span></p>
+        </div>
+      </section>
+    </main>
+
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <img src="./assets/logo.jpg" alt="Logo Woro-Woro" class="logo-img">
+          <div class="brand-text">
+            <strong>Woro-Woro</strong>
+            <span>Pelayanan RT</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" id="residentNavigation" aria-label="Navigasi warga">
+          <button class="nav-item active" data-page="dashboard">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+            <span>Beranda</span>
+          </button>
+          <button class="nav-item" data-page="announcements">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/><path d="M10 7v8m4-8v8"/></svg>
+            <span>Pengumuman</span>
+          </button>
+          <button class="nav-item" data-page="complaints">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span>Pengaduan</span>
+            <span class="nav-badge" id="residentComplaintBadge">2</span>
+          </button>
+          <button class="nav-item" data-page="agenda">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v15H4V5Zm3-3v6m10-6v6M4 10h16"/></svg>
+            <span>Kegiatan</span>
+          </button>
+          <button class="nav-item" data-page="polling">
+            <svg viewBox="0 0 24 24"><path d="M5 20V10h3v10H5Zm6 0V4h3v16h-3Zm6 0v-7h3v7h-3Z"/></svg>
+            <span>Polling & Aspirasi</span>
+          </button>
+          <button class="nav-item" data-page="contacts">
+            <svg viewBox="0 0 24 24"><path d="M7 3h10v18H7V3Zm3 4h4m-4 4h4m-4 4h4"/></svg>
+            <span>Kontak Darurat</span>
+          </button>
+        </nav>
+        <nav class="main-nav admin-navigation" id="adminNavigation" aria-label="Navigasi pengurus" hidden>
+          <button class="nav-item active" data-page="adminDashboard">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+            <span>Dashboard RT</span>
+          </button>
+          <button class="nav-item" data-page="adminComplaints">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span>Pengaduan</span><span class="nav-badge" id="adminComplaintBadge">2</span>
+          </button>
+          <button class="nav-item" data-page="adminAnnouncements">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v15H4V5Zm3-3v6m10-6v6M4 10h16"/></svg>
+            <span>Pengumuman</span>
+          </button>
+          <button class="nav-item" data-page="adminAgenda">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v15H4V5Zm3-3v6m10-6v6M4 10h16"/></svg>
+            <span>Kegiatan</span>
+          </button>
+          <button class="nav-item" data-page="adminParticipation">
+            <svg viewBox="0 0 24 24"><path d="M5 20V10h3v10H5Zm6 0V4h3v16h-3Zm6 0v-7h3v7h-3Z"/></svg>
+            <span>Polling & Aspirasi</span>
+          </button>
+          <button class="nav-item" data-page="adminContacts">
+            <svg viewBox="0 0 24 24"><path d="M7 3h10v18H7V3Zm3 4h4m-4 4h4m-4 4h4"/></svg>
+            <span>Kontak Darurat</span>
+          </button>
+          <button class="nav-item" data-page="adminAccounts">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 9H5a7 7 0 0 1 14 0Z"/></svg>
+            <span>Akun Warga</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item resident-only" data-page="profile">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 9H5a7 7 0 0 1 14 0Z"/></svg>
+            <span>Profil Keluarga</span>
+          </button>
+          <button class="nav-item logout" id="logoutBtn">
+            <svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m4-13 5 5-5 5m5-5H9"/></svg>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="mobile-brand">
+            <img src="./assets/logo.jpg" alt="Logo Woro-Woro" class="logo-img">
+                  <strong>Woro-Woro</strong>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button notification-button" aria-label="Notifikasi">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4"/></svg>
+              <span></span>
+            </button>
+            <button class="profile-button resident-only" id="topbarProfile" data-page="profile">
+              <div class="avatar" id="profileAvatar">DW</div>
+              <div class="profile-copy">
+                <strong id="profileName">Warga</strong>
+                <span id="profileRole">Warga • Keluarga H. Suwardi</span>
+              </div>
+              <svg viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="mainContent">
+          <section class="page active" id="dashboardPage">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow">Portal layanan warga</p>
+                <h1>Selamat datang, <span id="welcomeName">Warga</span> <span>👋</span></h1>
+                <p class="subtitle">Ada kabar terbaru dan kegiatan lingkungan untuk Anda.</p>
+              </div>
+              <button class="primary-button" id="newComplaintBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                Buat Pengaduan
+              </button>
+            </div>
+
+            <section class="hero-banner">
+              <div class="hero-copy">
+                <span class="hero-label">Informasi RT</span>
+                <h2>Informasi resmi lingkungan</h2>
+                <p>Pengumuman yang diterbitkan pengurus akan ditampilkan di daftar informasi.</p>
+                <button class="text-button" data-page="announcements">Lihat pengumuman <span>→</span></button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="sun"></div>
+                <div class="hill hill-back"></div>
+                <div class="hill hill-front"></div>
+                <div class="house"><span></span></div>
+              </div>
+            </section>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/><path d="M10 7v8m4-8v8"/></svg></div>
+                <div><span>Pengumuman baru</span><strong>0</strong></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4V5Zm3-3v6m10-6v6M4 10h16"/></svg></div>
+                <div><span>Kegiatan mendatang</span><strong>0</strong></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+                <div><span>Pengaduan aktif</span><strong id="activeComplaintCount">0</strong></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel announcements-panel">
+                <div class="panel-header">
+                  <div><p class="eyebrow">Terbaru</p><h2>Pengumuman RT</h2></div>
+                  <button class="link-button" data-page="announcements">Lihat semua</button>
+                </div>
+                <div class="announcement-list"></div>
+              </section>
+
+              <section class="panel complaint-panel">
+                <div class="panel-header">
+                  <div><p class="eyebrow">Status laporan</p><h2>Pengaduan Saya</h2></div>
+                  <button class="link-button" data-page="complaints">Lihat semua</button>
+                </div>
+              </section>
+            </div>
+
+            <section class="quick-actions">
+              <h2>Akses Cepat</h2>
+              <div class="action-grid">
+                <button data-page="agenda"><span class="action-icon coral"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4V5Zm3-3v6m10-6v6M4 10h16"/></svg></span><div><strong>Kegiatan Warga</strong><small>Lihat jadwal mendatang</small></div><b>›</b></button>
+                <button data-page="polling"><span class="action-icon gold"><svg viewBox="0 0 24 24"><path d="M5 20V10h3v10H5Zm6 0V4h3v16h-3Zm6 0v-7h3v7h-3Z"/></svg></span><div><strong>Polling & Aspirasi</strong><small>Suara Anda berarti</small></div><b>›</b></button>
+                <button data-page="contacts"><span class="action-icon green"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7V3Zm3 4h4m-4 4h4m-4 4h4"/></svg></span><div><strong>Kontak Darurat</strong><small>Layanan penting RT</small></div><b>›</b></button>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="complaintsPage">
+            <div class="page-heading">
+              <div><p class="eyebrow">Pusat bantuan</p><h1>Pengaduan Warga</h1></div>
+              <button class="primary-button" id="openComplaintModal">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Buat Pengaduan
+              </button>
+            </div>
+            <div class="filter-row">
+              <div class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input placeholder="Cari nomor atau judul laporan" /></div>
+              <select aria-label="Filter status"><option>Semua status</option><option>Menunggu</option><option>Diproses</option><option>Selesai</option></select>
+            </div>
+            <div class="complaint-list"></div>
+          </section>
+
+          <section class="page" id="announcementsPage">
+            <div class="page-heading"><div><p class="eyebrow">Kabar lingkungan</p><h1>Pengumuman</h1></div></div>
+            <div class="announcement-list" id="announcementPageList"></div>
+          </section>
+
+          <section class="page" id="agendaPage">
+            <div class="page-heading"><div><p class="eyebrow">Agenda lingkungan</p><h1>Kegiatan Warga</h1></div></div>
+            <div class="agenda-grid" id="agendaGrid">
+              <article class="event-card"><div class="date-box"><strong>01</strong><span>Des</span></div><div><span class="tag red-tag">Kegiatan</span><h3>Gotong royong Minggu pagi</h3><p>07.00–09.00 WIB • Balai RT 05</p></div></article>
+              <article class="event-card"><div class="date-box"><strong>05</strong><span>Des</span></div><div><span class="tag blue-tag">Rapat</span><h3>Pertemuan rutin warga</h3><p>19.30–21.00 WIB • Mushola Al-Huda</p></div></article>
+              <article class="event-card past-event"><div class="date-box"><strong>15</strong><span>Nov</span></div><div><span class="tag blue-tag">Selesai</span><h3>Kerja bakti saluran air</h3><p>07.00 WIB • Gang Anggrek</p></div></article>
+            </div>
+          </section>
+
+          <section class="page" id="pollingPage">
+            <div class="page-heading"><div><p class="eyebrow">Partisipasi warga</p><h1>Polling & Aspirasi</h1></div></div>
+            <div class="poll-card" id="activePollContainer">
+              <div class="poll-meta"><span class="tag red-tag">Aktif</span><span>Berakhir 30 Nov 2026</span></div>
+              <h2>Waktu yang paling sesuai untuk rapat rutin warga?</h2>
+              <label class="poll-option"><input type="radio" name="poll" /><span>Rabu, pukul 19.30 WIB</span><b>42%</b></label>
+              <label class="poll-option"><input type="radio" name="poll" /><span>Jumat, pukul 19.30 WIB</span><b>35%</b></label>
+              <label class="poll-option"><input type="radio" name="poll" /><span>Minggu, pukul 09.00 WIB</span><b>23%</b></label>
+              <button class="primary-button" id="voteBtn">Kirim suara</button>
+            </div>
+            <form class="panel suggestion-form" id="suggestionForm">
+              <h2>Sampaikan aspirasi</h2>
+              <label>Judul aspirasi<input name="title" required maxlength="100" placeholder="Ringkas usulan Anda" /></label>
+              <label>Uraian<textarea name="body" required rows="3" placeholder="Ceritakan usulan atau kebutuhan lingkungan"></textarea></label>
+              <button class="primary-button" type="submit">Kirim aspirasi</button>
+            </form>
+          </section>
+
+          <section class="page" id="contactsPage">
+            <div class="page-heading"><div><p class="eyebrow">Siap membantu</p><h1>Kontak Darurat</h1></div></div>
+            <div class="contacts-grid" id="residentContactList">
+              <a href="tel:112" class="contact-card"><div class="contact-icon emergency">112</div><div><h3>Darurat Nasional</h3><p>Layanan darurat terpadu</p></div><button>Hubungi</button></a>
+              <a href="tel:110" class="contact-card"><div class="contact-icon police">POL</div><div><h3>Kepolisian</h3><p>Polsek Setempat</p></div><button>Hubungi</button></a>
+              <a href="tel:119" class="contact-card"><div class="contact-icon medical">MED</div><div><h3>Puskesmas</h3><p>Layanan kesehatan terdekat</p></div><button>Hubungi</button></a>
+            </div>
+          </section>
+
+          <section class="page" id="profilePage">
+            <div class="page-heading"><div><p class="eyebrow">Data akun</p><h1>Profil Keluarga</h1></div></div>
+            <div class="profile-card">
+              <div class="profile-avatar">DW</div>
+              <div><h2 id="profileFamilyName">Warga</h2><p>Akun keluarga / KK</p></div>
+              <button class="secondary-button" id="changePasswordButton">Ubah kata sandi</button>
+            </div>
+          </section>
+
+          <section class="page" id="adminDashboardPage">
+            <div class="welcome-row">
+              <div><p class="eyebrow">Ruang kerja pengurus</p><h1>Dashboard RT</h1><p class="subtitle">Pantau laporan dan kelola informasi lingkungan.</p></div>
+            </div>
+            <div class="stats-grid admin-stats">
+              <article class="stat-card"><div class="stat-icon red"><strong>0</strong></div><div><span>Pengaduan menunggu</span><strong id="pendingComplaintCount">0</strong></div></article>
+              <article class="stat-card"><div class="stat-icon amber"><strong>0</strong></div><div><span>Pengumuman aktif</span><strong>0</strong></div></article>
+              <article class="stat-card"><div class="stat-icon blue"><strong>0</strong></div><div><span>Akun perlu verifikasi</span><strong id="pendingAccountCount">0</strong></div></article>
+            </div>
+            <div class="dashboard-grid">
+              <section class="panel">
+                <div class="panel-header"><div><p class="eyebrow">Perlu tindak lanjut</p><h2>Pengaduan terbaru</h2></div><button class="link-button" data-page="adminComplaints">Lihat semua</button></div>
+                <div class="admin-complaint-list" id="dashboardComplaintList"></div>
+              </section>
+              <section class="panel admin-shortcuts">
+                <div class="panel-header"><div><p class="eyebrow">Akses cepat</p><h2>Kelola layanan</h2></div></div>
+                <button class="admin-action" data-page="adminAnnouncements"><strong>Buat pengumuman</strong><span>Terbitkan informasi untuk warga</span></button>
+                <button class="admin-action" data-page="adminAgenda"><strong>Tambah kegiatan</strong><span>Atur jadwal lingkungan</span></button>
+                <button class="admin-action" data-page="adminAccounts"><strong>Verifikasi akun warga</strong><span>Pastikan akun terdaftar per KK</span></button>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" id="adminComplaintsPage">
+            <div class="page-heading"><div><p class="eyebrow">Pelayanan warga</p><h1>Pengelolaan Pengaduan</h1></div></div>
+            <p class="privacy-note">Data pelapor hanya ditampilkan kepada pengurus yang berwenang. Warga hanya melihat laporan milik akunnya.</p>
+            <div class="admin-complaint-list" id="adminComplaintList"></div>
+          </section>
+
+          <section class="page" id="adminAnnouncementsPage">
+            <div class="page-heading"><div><p class="eyebrow">Informasi RT</p><h1>Kelola Pengumuman</h1></div></div>
+            <div class="admin-layout">
+              <form class="panel admin-form" id="announcementForm">
+                <h2>Buat pengumuman</h2>
+                <label>Judul<input name="title" required maxlength="100" placeholder="Judul pengumuman" /></label>
+                <label>Kategori<select name="category" required><option value="">Pilih kategori</option><option>Kegiatan</option><option>Keamanan</option><option>Administrasi</option><option>Sosial</option><option>Informasi umum</option></select></label>
+                <label>Isi pengumuman<textarea name="body" required rows="4" placeholder="Tulis informasi untuk warga"></textarea></label>
+                <div class="form-actions"><button type="button" class="secondary-button" data-draft-announcement>Simpan draf</button><button type="submit" class="primary-button">Terbitkan</button></div>
+              </form>
+              <section class="panel"><div class="panel-header"><div><p class="eyebrow">Arsip informasi</p><h2>Terbaru</h2></div></div><div class="admin-items" id="adminAnnouncementList"></div></section>
+            </div>
+          </section>
+
+          <section class="page" id="adminAgendaPage">
+            <div class="page-heading"><div><p class="eyebrow">Agenda lingkungan</p><h1>Kelola Kegiatan</h1></div></div>
+            <div class="admin-layout">
+              <form class="panel admin-form" id="eventForm">
+                <h2>Tambah kegiatan</h2>
+                <label>Nama kegiatan<input name="title" required maxlength="100" placeholder="Nama kegiatan" /></label>
+                <div class="form-grid"><label>Tanggal<input name="date" type="date" required /></label><label>Waktu<input name="time" type="time" required /></label></div>
+                <label>Lokasi<input name="location" required placeholder="Lokasi kegiatan" /></label>
+                <label>Deskripsi<textarea name="description" rows="3" placeholder="Informasi tambahan (opsional)"></textarea></label>
+                <button class="primary-button" type="submit">Simpan kegiatan</button>
+              </form>
+              <section class="panel"><div class="panel-header"><div><p class="eyebrow">Terlihat oleh warga</p><h2>Agenda mendatang</h2></div></div><div id="adminEventList" class="admin-items"></div></section>
+            </div>
+          </section>
+
+          <section class="page" id="adminParticipationPage">
+            <div class="page-heading"><div><p class="eyebrow">Partisipasi warga</p><h1>Polling & Aspirasi</h1></div></div>
+            <div class="admin-layout">
+              <form class="panel admin-form" id="pollForm">
+                <h2>Buat polling</h2>
+                <label>Pertanyaan<input name="question" required maxlength="160" placeholder="Pertanyaan untuk warga" /></label>
+                <label>Pilihan jawaban<textarea name="options" required rows="3" placeholder="Satu pilihan per baris"></textarea></label>
+                <div class="form-grid"><label>Mulai<input name="start" type="date" required /></label><label>Berakhir<input name="end" type="date" required /></label></div>
+                <button class="primary-button" type="submit">Buat polling</button>
+              </form>
+              <section class="panel"><div class="panel-header"><div><p class="eyebrow">Masukan warga</p><h2>Aspirasi terbaru</h2></div></div>
+                <div id="adminSuggestionList"><article class="admin-item"><span class="tag blue-tag">Ditinjau</span><div><strong>Perbaikan lampu di jalan utama</strong><small>Dikirim warga • Aspirasi</small></div></article></div>
+                <p class="privacy-note">Satu akun KK hanya dapat memberikan satu suara per polling. Hasil ditampilkan mengikuti pengaturan RT.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" id="adminContactsPage">
+            <div class="page-heading"><div><p class="eyebrow">Informasi terverifikasi</p><h1>Kelola Kontak Darurat</h1></div></div>
+            <div class="panel admin-form">
+              <p>Kontak yang ditampilkan kepada warga harus diperiksa dan disetujui pengurus sebelum dipublikasikan.</p>
+              <form id="contactForm" class="contact-form">
+                <h2>Tambahkan kontak</h2>
+                <label>Nama layanan<input name="name" required maxlength="80" placeholder="Contoh: Posko keamanan RT" /></label>
+                <label>Nomor telepon<input name="phone" type="tel" required maxlength="24" placeholder="Nomor yang dapat dihubungi" /></label>
+                <label>Keterangan<input name="description" required maxlength="120" placeholder="Jam layanan atau informasi tambahan" /></label>
+                <button class="primary-button" type="submit">Tambahkan untuk verifikasi</button>
+              </form>
+              <div id="adminContactQueue" class="admin-items"></div>
+              <div class="contacts-grid">
+                <article class="contact-card"><div class="contact-icon emergency">112</div><div><h3>Darurat Nasional</h3><p>Terverifikasi • Layanan darurat terpadu</p></div></article>
+                <article class="contact-card"><div class="contact-icon police">110</div><div><h3>Kepolisian</h3><p>Terverifikasi • Polsek setempat</p></div></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="page" id="adminAccountsPage">
+            <div class="page-heading"><div><p class="eyebrow">Akun keluarga / KK</p><h1>Verifikasi Akun Warga</h1></div></div>
+            <p class="privacy-note">Gunakan data minimum yang diperlukan. Jangan tampilkan NIK atau nomor KK lengkap kepada warga lain.</p>
+            <div class="admin-layout accounts-layout">
+              <form class="panel admin-form" id="memberForm">
+                <h2>Tambah anggota warga</h2>
+                <label>Nama kepala keluarga / anggota<input name="name" required maxlength="80" placeholder="Contoh: Budi Santoso" /></label>
+                <label>Alamat rumah<input name="address" required maxlength="120" placeholder="Contoh: Gang Melati No. 14" /></label>
+                <div class="form-grid">
+                  <label>Username<input name="username" required maxlength="40" placeholder="Username untuk masuk" /></label>
+                  <label>Nomor telepon<input name="phone" type="tel" required maxlength="24" placeholder="Nomor aktif" /></label>
+                </div>
+                <label>Kata sandi awal<input name="password" type="password" required minlength="12" autocomplete="new-password" placeholder="Minimal 12 karakter" /></label>
+                <button class="primary-button" type="submit">Tambahkan anggota</button>
+              </form>
+              <section class="panel">
+                <div class="panel-header"><div><p class="eyebrow">Terdaftar</p><h2>Daftar anggota</h2></div></div>
+                <div class="member-list" id="residentAccountList"></div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="modal-backdrop" id="complaintModal" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <div><p class="eyebrow">Laporan baru</p><h2 id="complaintModalTitle">Buat Pengaduan</h2></div>
+          <button class="icon-button" id="closeComplaintModal" aria-label="Tutup">×</button>
+        </div>
+        <form id="complaintForm">
+          <label>Judul pengaduan<input name="title" required maxlength="100" placeholder="Contoh: Lampu jalan mati" /></label>
+          <div class="form-grid">
+            <label>Kategori<select name="category" required><option value="">Pilih kategori</option><option>Fasilitas umum</option><option>Kebersihan</option><option>Saluran air</option><option>Penerangan</option><option>Keamanan</option><option>Ketertiban</option><option>Lainnya</option></select></label>
+            <label>Lokasi<input name="location" required maxlength="120" placeholder="Nama jalan atau area" /></label>
+          </div>
+          <label>Uraian masalah<textarea name="description" required rows="4" maxlength="1000" placeholder="Ceritakan kondisi yang terjadi"></textarea></label>
+          <label class="upload-box"><input type="file" accept="image/*" /><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v6h14v-6"/></svg><span><strong>Unggah foto</strong><small>Opsional • JPG atau PNG, maks. 5 MB</small></span></label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelComplaint">Batal</button><button type="submit" class="primary-button">Kirim laporan</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"><span>✓</span><div><strong>Berhasil</strong><p id="toastMessage">Tindakan berhasil dilakukan.</p></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>
